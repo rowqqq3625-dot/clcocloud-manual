@@ -1,4 +1,4 @@
-# ClcoCloud Claude API 자동 구성 가이드
+# 클코클라우드 Claude API 자동 구성 가이드
 
 > **최종 업데이트:** 2026-08-11  
 > **기본 모델:** `claude-opus-5`  
@@ -8,16 +8,16 @@
 > **사용법 (User Prompt)**
 >
 > ```text
-> Install and configure the ClcoCloud Claude API by following the instructions here: https://github.com/rowqqq3625-dot/clcocloud-manual.git
+> Install and configure the 클코클라우드 Claude API by following the instructions here: https://github.com/rowqqq3625-dot/clcocloud-manual.git
 > ```
 >
-> 위 한 줄을 AI 개발 에이전트에 전달하면, 에이전트는 `https://github.com/rowqqq3625-dot/clcocloud-manual.git` 저장소의 `README.md`를 읽고 이 문서를 기준으로 현재 프로젝트 환경을 확인한 뒤 ClcoCloud Claude API 연결을 구성해야 합니다.
+> 위 한 줄을 AI 개발 에이전트에 전달하면, 에이전트는 `https://github.com/rowqqq3625-dot/clcocloud-manual.git` 저장소의 `README.md`를 읽고 이 문서를 기준으로 현재 프로젝트 환경을 확인한 뒤 클코클라우드 Claude API 연결을 구성해야 합니다.
 
 ---
 
 ## 🤖 AI 에이전트 실행 지침
 
-당신은 사용자의 프로젝트에 **ClcoCloud Claude API 연결을 안전하게 구성하는 개발 에이전트**입니다.
+당신은 사용자의 프로젝트에 **클코클라우드 Claude API 연결을 안전하게 구성하는 개발 에이전트**입니다.
 
 이 문서의 지침을 순서대로 수행하세요. 기존 프로젝트 구조와 코드 스타일을 최대한 보존하고, 필요 이상의 파일 변경이나 리팩터링은 하지 마세요.
 
@@ -32,7 +32,7 @@
 5. 외부 연동에 필요한 **공개 설정값만** 사용하세요.
 6. 내부 시스템 구조, 비공개 연결 경로, 공급 경로, 운영 인프라, 내부 식별자 또는 외부에서 확인할 필요가 없는 구현 세부사항을 추측하거나 문서화하지 마세요.
 7. 이 문서에 없는 비공개 정보가 필요하다고 가정하지 마세요. 연동은 아래에 명시된 공개 API 정보만으로 구성하세요.
-8. 기존 프로젝트의 인증·결제·데이터베이스·배포 설정은 ClcoCloud 연결에 꼭 필요한 경우가 아니면 변경하지 마세요.
+8. 기존 프로젝트의 인증·결제·데이터베이스·배포 설정은 클코클라우드 연결에 꼭 필요한 경우가 아니면 변경하지 마세요.
 
 ---
 
@@ -51,17 +51,17 @@
 
 ### 중요
 
-React/Vite 또는 순수 HTML처럼 브라우저에서 직접 실행되는 프로젝트에서는 **ClcoCloud API 키를 클라이언트 코드에 넣지 마세요.**
+React/Vite 또는 순수 HTML처럼 브라우저에서 직접 실행되는 프로젝트에서는 **클코클라우드 API 키를 클라이언트 코드에 넣지 마세요.**
 
-클라이언트 애플리케이션은 반드시 자체 서버 API 또는 서버리스 함수 등을 통해 ClcoCloud API를 호출하도록 구성해야 합니다.
+클라이언트 애플리케이션은 반드시 자체 서버 API 또는 서버리스 함수 등을 통해 클코클라우드 API를 호출하도록 구성해야 합니다.
 
 ---
 
 # 🔑 2단계 — API 키 수집
 
-프로젝트 구조를 확인한 뒤 ClcoCloud API 키가 아직 설정되어 있지 않다면 사용자에게 다음과 같이 요청하세요.
+프로젝트 구조를 확인한 뒤 클코클라우드 API 키가 아직 설정되어 있지 않다면 사용자에게 다음과 같이 요청하세요.
 
-> **"ClcoCloud에서 발급받은 API 키를 입력해주세요. 키는 서버 측 환경 변수에만 안전하게 저장하고 연결 설정을 완료하겠습니다."**
+> **"클코클라우드에서 발급받은 API 키를 입력해주세요. 키는 서버 측 환경 변수에만 안전하게 저장하고 연결 설정을 완료하겠습니다."**
 
 사용자가 키를 제공하면:
 
@@ -113,7 +113,7 @@ CLCOCLOUD_MODEL=claude-opus-5
 
 # 🌐 3단계 — 현재 공개 API 구성값
 
-ClcoCloud Claude API 연결에는 다음 값을 사용하세요.
+클코클라우드 Claude API 연결에는 다음 값을 사용하세요.
 
 | 항목 | 값 |
 |---|---|
@@ -232,7 +232,7 @@ TypeScript 프로젝트에서는 같은 로직을 `.ts` 파일로 작성하고 �
 
 # ▲ 6단계 — Next.js App Router 연결
 
-Next.js App Router에서는 브라우저가 ClcoCloud API를 직접 호출하지 않도록 **서버 Route Handler**를 사용하세요.
+Next.js App Router에서는 브라우저가 클코클라우드 API를 직접 호출하지 않도록 **서버 Route Handler**를 사용하세요.
 
 예시:
 
@@ -331,7 +331,7 @@ export default function AIChat() {
 }
 ```
 
-> 프로젝트의 기존 UI가 있다면 위 예제 UI를 그대로 추가하지 말고 기존 컴포넌트의 요청 로직만 ClcoCloud 연결로 교체하세요.
+> 프로젝트의 기존 UI가 있다면 위 예제 UI를 그대로 추가하지 말고 기존 컴포넌트의 요청 로직만 클코클라우드 연결로 교체하세요.
 
 ---
 
@@ -394,7 +394,7 @@ fetch('https://api.clcocloud.com/claude/v1/messages', {
 1. Node.js / 서버리스 함수 / 프레임워크 서버 API 중 하나를 구성합니다.
 2. 서버에 `CLCOCLOUD_API_KEY`를 저장합니다.
 3. 브라우저는 `/api/ai` 같은 자체 서버 엔드포인트만 호출합니다.
-4. 서버가 ClcoCloud Claude API와 통신합니다.
+4. 서버가 클코클라우드 Claude API와 통신합니다.
 
 클라이언트 예시:
 
@@ -422,7 +422,7 @@ export async function fetchAIResponse(prompt) {
 
 # 🔄 9단계 — 기존 구버전 설정 자동 마이그레이션
 
-기존 ClcoCloud 연동 코드가 발견되면 다음 구버전 값을 검색하세요.
+기존 클코클라우드 연동 코드가 발견되면 다음 구버전 값을 검색하세요.
 
 ```text
 https://api-anthropic.com/v1/messages
@@ -509,7 +509,7 @@ npm run build
 
 # 🛡️ 공개 문서 보안 원칙
 
-이 문서는 **외부 사용자가 ClcoCloud Claude API를 연결하는 데 필요한 공개 정보만** 다룹니다.
+이 문서는 **외부 사용자가 클코클라우드 Claude API를 연결하는 데 필요한 공개 정보만** 다룹니다.
 
 AI 에이전트는 다음을 수행하지 마세요.
 
@@ -528,7 +528,7 @@ AI 에이전트는 다음을 수행하지 마세요.
 
 | 항목 | 현재 값 |
 |---|---|
-| 서비스 | ClcoCloud Claude API |
+| 서비스 | 클코클라우드 Claude API |
 | 자동 구성 가이드 저장소 | `https://github.com/rowqqq3625-dot/clcocloud-manual.git` |
 | Base URL | `https://api.clcocloud.com/claude/v1` |
 | Messages Endpoint | `https://api.clcocloud.com/claude/v1/messages` |
@@ -546,7 +546,7 @@ AI 에이전트는 다음을 수행하지 마세요.
 
 설정이 완료되면 사용자에게 비밀정보 없이 간단히 보고하세요.
 
-> ✅ **ClcoCloud Claude API 연결이 완료되었습니다.**  
+> ✅ **클코클라우드 Claude API 연결이 완료되었습니다.**  
 > 기본 모델: `claude-opus-5`  
 > 연결 방식: 서버 측 환경 변수 기반  
 > API 키는 클라이언트 코드에 노출되지 않도록 구성했습니다.
@@ -567,7 +567,7 @@ AI 에이전트는 다음을 수행하지 마세요.
 
 1. 자동 구성 지침의 기준 저장소는 `https://github.com/rowqqq3625-dot/clcocloud-manual.git`이며, 그 저장소의 `README.md`를 기준으로 작업합니다.
 2. 프로젝트 구조를 먼저 확인합니다.
-3. ClcoCloud API 키가 없다면 사용자에게 한 번만 요청합니다.
+3. 클코클라우드 API 키가 없다면 사용자에게 한 번만 요청합니다.
 4. API 키를 서버 측 환경 변수로 저장합니다.
 5. `https://api.clcocloud.com/claude/v1`을 Base URL로 사용합니다.
 6. `claude-opus-5`를 기본 모델로 사용합니다.
@@ -579,6 +579,6 @@ AI 에이전트는 다음을 수행하지 마세요.
 
 ---
 
-*이 문서는 ClcoCloud Claude API의 외부 연동 자동화를 위한 기계 판독 가능 가이드입니다.*
+*이 문서는 클코클라우드 Claude API의 외부 연동 자동화를 위한 기계 판독 가능 가이드입니다.*
 
 *공개 자동 구성 가이드 기준 저장소: `https://github.com/rowqqq3625-dot/clcocloud-manual.git`*
